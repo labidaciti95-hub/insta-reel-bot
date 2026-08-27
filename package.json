@@ -1,0 +1,42 @@
+{
+  "name": "insta-reel-bot",
+  "version": "1.0.0",
+  "description": "Automated daily Instagram Reel generator using Claude, Higgsfield, and Kling AI",
+  "main": "scripts/generate-daily-reels.js",
+  "type": "commonjs",
+  "scripts": {
+    "generate": "node scripts/generate-daily-reels.js",
+    "animate": "node scripts/animate-reels-kling.js",
+    "both": "npm run generate && npm run animate",
+    "test": "echo \"Testing setup...\" && npm list"
+  },
+  "keywords": [
+    "instagram",
+    "reels",
+    "automation",
+    "higgsfield",
+    "kling",
+    "claude",
+    "video-generation",
+    "ai"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "dependencies": {
+    "axios": "^1.6.2",
+    "dotenv": "^16.3.1"
+  },
+  "devDependencies": {},
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/YOUR-USERNAME/insta-reel-bot.git"
+  },
+  "bugs": {
+    "url": "https://github.com/YOUR-USERNAME/insta-reel-bot/issues"
+  },
+  "homepage": "https://github.com/YOUR-USERNAME/insta-reel-bot#readme"
+}

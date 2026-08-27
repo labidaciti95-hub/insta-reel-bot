@@ -1,0 +1,43 @@
+name: Daily Instagram Reel Generator
+
+on:
+  schedule:
+    # Runs every day at 8:00 AM UTC
+    - cron: '0 8 * * *'
+  workflow_dispatch: # Allow manual trigger
+
+jobs:
+  generate-reels:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+        
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          
+      - name: Install dependencies
+        run: npm install --save axios dotenv
+
+      - name: Set up output directory
+        run: mkdir -p reels/{mindful,hustle,adventure,growth,resilience}
+
+      - name: Run daily reel generator
+        env:
+          HIGGSFIELD_API_KEY: ${{ secrets.HIGGSFIELD_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          KLING_API_KEY: ${{ secrets.KLING_API_KEY }}
+        run: node scripts/generate-daily-reels.js
+
+      - name: Commit and push generated images
+        run: |
+          git config user.name "Reel Bot"
+          git config user.email "bot@higgsfield.ai"
+          git add reels/
+          git commit -m "Daily reel generation: $(date +%Y-%m-%d)" || echo "No changes to commit"
+          git push origin main || echo "Push failed or nothing to push"
